@@ -1,4 +1,3 @@
--- alias nc="nvim -u ~/.config/nvim_clean/init.lua"
 -- %%%%%% PLUGINS
 vim.pack.add({
   { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
@@ -13,6 +12,7 @@ vim.pack.add({
 })
 
 require("rustaceanvim")
+require("ibl").setup()
 require("plenary") -- Telescope dependency
 require("telescope").setup({
   defaults = {
@@ -65,7 +65,7 @@ vim.opt.hlsearch         = true    -- do not highlight all search matches
 -- visual
 vim.opt.termguicolors    = true     -- enable 24-bit RGB color in the TUI
 vim.opt.signcolumn       = "yes"    -- always show the sign column to avoid text shifting
-vim.opt.colorcolumn      = "100"    -- highlight column 100 as a guide
+vim.opt.colorcolumn      = "80"    -- highlight column as a guide
 vim.opt.showmatch        = true     -- briefly jump to matching bracket
 vim.opt.matchtime        = 2        -- time (tenths of a second) to show the matching bracket
 vim.opt.completeopt      = "menuone,noinsert,noselect" -- options for insert mode completion
@@ -141,10 +141,15 @@ vim.keymap.set('n', '<leader>tg', ':Telescope live_grep<CR>', { desc = "[G]rep" 
 vim.keymap.set('n', '<leader>tq', ':Telescope diagnostics<CR>', { desc = "[Q]uickfix Diagnostics" })
 vim.keymap.set('n', '<leader>tf', ':Telescope find_files<CR>', { desc = "[F]ind files" })
 vim.keymap.set('n', '<leader>tb', ':Telescope buffers<CR>', { desc = "[B]uffer lookup" })
+vim.keymap.set('n', '<leader>tm', ':Telescope marks<CR>', { desc = "[M]arks" })
 
 -- Gitsigns
 vim.keymap.set('n', '<leader>hb', ':Gitsigns blame_line<CR>', { desc = "git hunk [B]lame" })
 vim.keymap.set('n', '<leader>hd', ':Gitsigns preview_hunk<CR>', { desc = "git hunk [D]iff" })
+vim.keymap.set('n', '<leader>h[', ':Gitsigns prev_hunk<CR>', { desc = "git prev hunk [" })
+vim.keymap.set('n', '<leader>hp', ':Gitsigns prev_hunk<CR>', { desc = "git [p]rev hunk" })
+vim.keymap.set('n', '<leader>h]', ':Gitsigns next_hunk<CR>', { desc = "git next hunk ]" })
+vim.keymap.set('n', '<leader>hn', ':Gitsigns next_hunk<CR>', { desc = "git [n]ext hunk" })
 
 -- LSP
 vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format, { desc = "[F]ormat" })    -- format with lsp
