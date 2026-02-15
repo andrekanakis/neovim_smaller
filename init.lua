@@ -8,7 +8,6 @@ vim.pack.add({
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/mrcjkb/rustaceanvim"},
   { src = "https://github.com/lewis6991/gitsigns.nvim" }, 
-  { src = "https://github.com/projekt0n/github-nvim-theme" },
 })
 
 require("rustaceanvim")
